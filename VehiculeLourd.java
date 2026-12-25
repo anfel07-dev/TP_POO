@@ -1,33 +1,17 @@
+import java.util.ArrayList;
 
-/**
- * Write a description of class VehiculeLourd here.
- *
- * @author (your name)
- * @version (a version number or a date)
- */
-public class VehiculeLourd
-{
-    // instance variables - replace the example below with your own
-    private int x;
-
-    /**
-     * Constructor for objects of class VehiculeLourd
-     */
-    public VehiculeLourd()
-    {
-        // initialise instance variables
-        x = 0;
+/** @author Cami */
+public class VehiculeLourd extends Vehicule {
+    public VehiculeLourd(String immatriculation, double vitesseMax, double vitesseHabituelle,
+                         boolean grilleFeux, ArrayList<Route> itineraire) {
+        super(immatriculation, vitesseMax, vitesseHabituelle, grilleFeux, itineraire);
     }
 
-    /**
-     * An example of a method - replace this comment with your own
-     *
-     * @param  y  a sample parameter for a method
-     * @return    the sum of x and y
-     */
-    public int sampleMethod(int y)
-    {
-        // put your code here
-        return x + y;
+    @Override
+    public double vitesseLegale(Route route) {
+        return route.getVitesseLimite() * 0.8;
     }
+
+    @Override
+    public boolean estPoidsLourd() { return true; }
 }

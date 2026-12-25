@@ -1,33 +1,27 @@
+import java.util.ArrayList;
 
-/**
- * Write a description of class Scenario here.
- *
- * @author (your name)
- * @version (a version number or a date)
- */
-public class Scenario
-{
-    // instance variables - replace the example below with your own
-    private int x;
+/** @author Cami */
+public class Scenario {
+    private ArrayList<Vehicule> vehicules;
 
-    /**
-     * Constructor for objects of class Scenario
-     */
-    public Scenario()
-    {
-        // initialise instance variables
-        x = 0;
+    public Scenario() {
+        vehicules = new ArrayList<Vehicule>();
     }
 
-    /**
-     * An example of a method - replace this comment with your own
-     *
-     * @param  y  a sample parameter for a method
-     * @return    the sum of x and y
-     */
-    public int sampleMethod(int y)
-    {
-        // put your code here
-        return x + y;
+    public void ajouterVehicule(Vehicule v)
+            throws ItineraireInvalideException, VitesseInvalideException {
+        if (v.getVitesseHabituelle() <= 0 || v.getVitesseHabituelle() > v.getVitesseMax()) {
+            throw new VitesseInvalideException("Vitesse invalide : " + v.getImmatriculation());
+        }
+        ArrayList<Route> itineraire = v.getItineraire();
+        for (int k = 1; k < itineraire.size(); k++) {
+            if (itineraire.get(k - 1).getFin() != itineraire.get(k).getDebut()) {
+                throw new ItineraireInvalideException(
+                        "Itineraire non continu : " + v.getImmatriculation());
+            }
+        }
+        vehicules.add(v);
     }
+
+    public ArrayList<Vehicule> getVehicules() { return vehicules; }
 }

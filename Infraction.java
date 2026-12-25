@@ -1,33 +1,34 @@
+/** @author Cami */
+public class Infraction {
+    private int temps;
+    private Vehicule vehicule;
+    private Route route;
+    private TypeInfraction type;
+    private UniteControle unite;
+    private double vitesse;
 
-/**
- * Write a description of class Infraction here.
- *
- * @author (your name)
- * @version (a version number or a date)
- */
-public class Infraction
-{
-    // instance variables - replace the example below with your own
-    private int x;
-
-    /**
-     * Constructor for objects of class Infraction
-     */
-    public Infraction()
-    {
-        // initialise instance variables
-        x = 0;
+    public Infraction(int temps, Vehicule vehicule, Route route, TypeInfraction type,
+                      UniteControle unite, double vitesse) {
+        this.temps = temps;
+        this.vehicule = vehicule;
+        this.route = route;
+        this.type = type;
+        this.unite = unite;
+        this.vitesse = vitesse;
     }
 
-    /**
-     * An example of a method - replace this comment with your own
-     *
-     * @param  y  a sample parameter for a method
-     * @return    the sum of x and y
-     */
-    public int sampleMethod(int y)
-    {
-        // put your code here
-        return x + y;
+    public Vehicule getVehicule() { return vehicule; }
+    public Route getRoute() { return route; }
+    public TypeInfraction getType() { return type; }
+    public UniteControle getUnite() { return unite; }
+
+    @Override
+    public String toString() {
+        String texte = temps + " | " + vehicule.getImmatriculation() + " | "
+                + route.getCode() + " | " + type + " | " + unite.getDescription();
+        if (type == TypeInfraction.SPEEDING) {
+            texte = texte + " | " + vitesse + " km/h";
+        }
+        return texte;
     }
 }

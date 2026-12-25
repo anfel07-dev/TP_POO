@@ -1,33 +1,14 @@
+import java.util.ArrayList;
 
-/**
- * Write a description of class VehiculePrive here.
- *
- * @author (your name)
- * @version (a version number or a date)
- */
-public class VehiculePrive
-{
-    // instance variables - replace the example below with your own
-    private int x;
-
-    /**
-     * Constructor for objects of class VehiculePrive
-     */
-    public VehiculePrive()
-    {
-        // initialise instance variables
-        x = 0;
+/** @author Cami */
+public class VehiculePrive extends Vehicule {
+    public VehiculePrive(String immatriculation, double vitesseMax, double vitesseHabituelle,
+                         boolean grilleFeux, ArrayList<Route> itineraire) {
+        super(immatriculation, vitesseMax, vitesseHabituelle, grilleFeux, itineraire);
     }
 
-    /**
-     * An example of a method - replace this comment with your own
-     *
-     * @param  y  a sample parameter for a method
-     * @return    the sum of x and y
-     */
-    public int sampleMethod(int y)
-    {
-        // put your code here
-        return x + y;
+    @Override
+    public double vitesseLegale(Route route) {
+        return route.getVitesseLimite();
     }
 }

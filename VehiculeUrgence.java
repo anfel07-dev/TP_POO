@@ -1,33 +1,22 @@
+import java.util.ArrayList;
 
-/**
- * Write a description of class VehiculeUrgence here.
- *
- * @author (your name)
- * @version (a version number or a date)
- */
-public class VehiculeUrgence
-{
-    // instance variables - replace the example below with your own
-    private int x;
-
-    /**
-     * Constructor for objects of class VehiculeUrgence
-     */
-    public VehiculeUrgence()
-    {
-        // initialise instance variables
-        x = 0;
+/** @author Cami */
+public class VehiculeUrgence extends Vehicule {
+    public VehiculeUrgence(String immatriculation, double vitesseMax, double vitesseHabituelle,
+                           boolean grilleFeux, ArrayList<Route> itineraire) {
+        super(immatriculation, vitesseMax, vitesseHabituelle, grilleFeux, itineraire);
     }
 
-    /**
-     * An example of a method - replace this comment with your own
-     *
-     * @param  y  a sample parameter for a method
-     * @return    the sum of x and y
-     */
-    public int sampleMethod(int y)
-    {
-        // put your code here
-        return x + y;
+    @Override
+    public double vitesseLegale(Route route) {
+        return route.getVitesseLimite() * 1.3;
+    }
+
+    @Override
+    public boolean estUrgence() { return true; }
+
+    @Override
+    public void commettre(Route route, TypeInfraction type) {
+        // un vehicule d urgence ne commet pas d infraction
     }
 }
