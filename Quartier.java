@@ -1,33 +1,55 @@
+/** @author Anfel  */
 
-/**
- * Write a description of class Quartier here.
- *
- * @author (your name)
- * @version (a version number or a date)
- */
+import java.util.ArrayList;
+import java.util.List;
 public class Quartier
 {
-    // instance variables - replace the example below with your own
-    private int x;
+    private List<Intersection> intersections ; 
+    private List<Route> routes ; 
+    
+    
+    public Quartier() {
+    routes = new ArrayList<>();
+    intersections = new ArrayList<>();
+}
 
-    /**
-     * Constructor for objects of class Quartier
-     */
-    public Quartier()
-    {
-        // initialise instance variables
-        x = 0;
+
+    public void ajouterIntersection(Intersection i ) {
+        intersections.add(i) ;
+    }
+    public void ajouterRoute (Route r ){
+        routes.add(r) ; 
+    }
+    public  List<Intersection> getIntersections() {
+        return intersections ; 
+    }
+    
+    public  List<Route> getroute() {
+        return routes ; 
+    }
+    
+    public void displayNetwork() {
+
+    System.out.println("=== NETWORK ===");
+
+    System.out.println("Intersections:");
+
+    for (Intersection i : intersections) {
+        System.out.println(i);
     }
 
-    /**
-     * An example of a method - replace this comment with your own
-     *
-     * @param  y  a sample parameter for a method
-     * @return    the sum of x and y
-     */
-    public int sampleMethod(int y)
-    {
-        // put your code here
-        return x + y;
+    System.out.println("Roads:");
+
+    for (Route r : routes) {
+        System.out.println(r);
     }
+}
+
+
+    
+    
+    
+    
+    
+    
 }

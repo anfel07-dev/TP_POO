@@ -2,32 +2,29 @@
 /**
  * Write a description of class RueUrbaine here.
  *
- * @author (your name)
- * @version (a version number or a date)
+ * @author (Anfel )
+
  */
-public class RueUrbaine
+public class RueUrbaine extends Route 
 {
-    // instance variables - replace the example below with your own
-    private int x;
+    private boolean fermeeAuxPoidsLourds;
+    
+    public RueUrbaine(String code, String nom,
+                      int longueur, int vitesseLimite,
+                      Intersection debut, Intersection fin,
+                      boolean fermeeAuxPoidsLourds) {
 
-    /**
-     * Constructor for objects of class RueUrbaine
-     */
-    public RueUrbaine()
-    {
-        // initialise instance variables
-        x = 0;
+        super(code, nom, longueur, vitesseLimite, debut, fin);
+
+        this.fermeeAuxPoidsLourds = fermeeAuxPoidsLourds;
+    } 
+
+    public boolean isFermeeAuxPoidsLourds() {
+        return fermeeAuxPoidsLourds;
     }
 
-    /**
-     * An example of a method - replace this comment with your own
-     *
-     * @param  y  a sample parameter for a method
-     * @return    the sum of x and y
-     */
-    public int sampleMethod(int y)
-    {
-        // put your code here
-        return x + y;
-    }
+     @Override
+public boolean estAutorisee(Vehicule v) {
+    return !(fermeeAuxPoidsLourds && v.estPoidsLourd());   // une urgence n'est pas un poids lourd
+}
 }

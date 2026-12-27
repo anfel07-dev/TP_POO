@@ -1,33 +1,85 @@
+/** @author Anfel  */
 
-/**
- * Write a description of class Route here.
- *
- * @author (your name)
- * @version (a version number or a date)
- */
-public class Route
-{
-    // instance variables - replace the example below with your own
-    private int x;
 
-    /**
-     * Constructor for objects of class Route
-     */
-    public Route()
-    {
-        // initialise instance variables
-        x = 0;
+
+import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.List;
+public  abstract class Route
+{   private String code ; 
+    private String nom ; 
+    private int longueur  ; 
+    private int vitesseLimite  ;
+    private Intersection debut ; 
+    private Intersection fin ; 
+    private  List<Vehicule> vehicules = new ArrayList<>() ; 
+    private LinkedList<Vehicule> queue = new LinkedList<>() ; 
+    
+    
+    
+    
+    public Route(String code, String nom, int longueur, int vitesseLimite,
+            Intersection debut , Intersection fin ) {
+    this.code = code;
+    this.nom = nom;
+    this.longueur = longueur ;
+    this.vitesseLimite = vitesseLimite ;
+    this.debut = debut;
+    this.fin = fin ;
+}
+    
+    
+    
+    
+    
+    public String getCode() {
+        return code;
     }
 
-    /**
-     * An example of a method - replace this comment with your own
-     *
-     * @param  y  a sample parameter for a method
-     * @return    the sum of x and y
-     */
-    public int sampleMethod(int y)
-    {
-        // put your code here
-        return x + y;
+    public String getNom() {
+        return nom;
     }
+
+    public double getLongueur() {
+        return longueur;
+    }
+
+    public double getVitesseLimite() {
+        return vitesseLimite;
+    }
+
+    public Intersection getDebut() {
+        return debut;
+    }
+
+    public Intersection getFin() {
+        return fin;
+    }
+    
+   
+    
+    public void entrer (Vehicule v ) { vehicules.add(v) ; }
+    
+    
+    public void addQueue (Vehicule v){
+        if (v instanceof VehiculeUrgence ) {
+            int i = 0 ; 
+            while ( i < queue.size() && queue.get(i) instanceof VehiculeUrgence ) {
+                i++ ; 
+            }
+            queue.add(i, v);
+            }
+         else {queue.add(v);}
+    }
+    public Vehicule getFirstWaiting ()   {
+        return queue.peekFirst();
+    }
+    public Vehicule removeFirstWaiting ()  {
+        return queue.pollFirst();
+    }
+    public boolean VehiculesEnAttente ()  {
+        return !queue.isEmpty();
+    }
+    
+     public abstract boolean estAutorisee(Vehicule v);
 }
