@@ -6,7 +6,7 @@ import java.util.ArrayList;
  * @author (Anfel)
  * @version (a version number or a date)
  */
-public class AgentCirculation extends Policier
+public class AgentCirculation extends AgentPolice
 
 {
    
