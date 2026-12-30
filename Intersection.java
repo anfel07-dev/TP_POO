@@ -1,9 +1,11 @@
 
+
 public abstract class Intersection {
     public FeuSignalisation getFeu(Route route) {
         return null;   // pas de feux par défaut
     }
 }
+
 /**
  * Write a description of class Intersection here.
  *
@@ -50,11 +52,11 @@ protected abstract boolean peutTraverser(Route provenance);
     public String getCode() { return code; }
     public String getNom() { return nom; }
     
-    
+ public FeuSignalisation getFeu(Route route) {
+        return null;   // pas de feux par défaut   
     
     
 
 
 
-}
->>>>>>> dbb803d8e218273456c50be8bff0b16121306700
+}}

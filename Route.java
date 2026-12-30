@@ -51,6 +51,7 @@ public abstract class Route {
     public Vehicule removeFirstWaiting() { return queue.pollFirst(); }
     public boolean VehiculesEnAttente() { return !queue.isEmpty(); }
 
+
     public Vehicule premierEnAttente ()   {
         return queue.peekFirst();
     }
@@ -60,6 +61,7 @@ public abstract class Route {
     public boolean VehiculesEnAttente ()  {
         return !queue.isEmpty();
     }
+
     
     public List<Vehicule> getVehiculesDeLaSeconde() {
         return vehiculesDeLaSeconde;

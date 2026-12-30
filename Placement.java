@@ -1,3 +1,4 @@
+
 import java.util.ArrayList;
 
 /** @author Cami */
@@ -25,3 +26,4 @@ public class Placement {
 
     public ArrayList<UniteControle> getUnites() { return unites; }
 }
+
