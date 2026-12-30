@@ -45,10 +45,11 @@ protected abstract boolean peutTraverser(Route provenance);
     public String getCode() { return code; }
     public String getNom() { return nom; }
     
-    
+ public FeuSignalisation getFeu(Route route) {
+        return null;   // pas de feux par défaut   
     
     
 
 
 
-}
+}}
