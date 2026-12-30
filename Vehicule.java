@@ -90,4 +90,15 @@ public abstract class Vehicule {
 
     public boolean estPoidsLourd() { return false; }
     public boolean estUrgence() { return false; }
+    //ajouter reinitialiser 
+    
+    public void reinitialiser() {
+    this.indexRoute = 0;
+    this.position = 0;
+    this.tempsArrivee = 0;
+    this.routeDeplacement = null;
+    this.debutDeplacement = 0;
+    this.finDeplacement = 0;
+    this.infractionsCommises.clear();
+}
 }
