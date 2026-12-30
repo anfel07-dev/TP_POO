@@ -1,22 +1,11 @@
 
 
-public abstract class Intersection {
-    public FeuSignalisation getFeu(Route route) {
-        return null;   // pas de feux par défaut
-    }
-}
-
-/**
- * Write a description of class Intersection here.
- *
- * @author ( Anfel)
- * @version (a version number or a date)
+/** @author ( Anfel)
  */
 import java.util.ArrayList ; 
 
 public abstract  class Intersection
-{
-    
+{    
    private String code ;  
    private String nom ; 
    private ArrayList<Route> routesEntrantes = new ArrayList<>() ; 
@@ -53,10 +42,7 @@ protected abstract boolean peutTraverser(Route provenance);
     public String getNom() { return nom; }
     
  public FeuSignalisation getFeu(Route route) {
-        return null;   // pas de feux par défaut   
+        return null;  }
     
     
-
-
-
-}}
+    }

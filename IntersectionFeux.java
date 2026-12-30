@@ -3,8 +3,13 @@
 import java.util.ArrayList;
 public class IntersectionFeux extends Intersection 
 {
-    private Feu premierFeu = new Feu(CouleurFeu.VERT) ; 
-    private Feu secondFeu = new Feu(CouleurFeu.ROUGE ) ; 
+    private FeuSignalisation premierFeu = new FeuSignalisation(CouleurFeu.VERT);
+private FeuSignalisation secondFeu = new FeuSignalisation(CouleurFeu.ROUGE);
+
+
+    
+    
+    
     private ArrayList<Route> routesPremierFeu = new ArrayList<>() ; 
     
      public IntersectionFeux(String code, String nom) {
@@ -16,7 +21,7 @@ public class IntersectionFeux extends Intersection
     }
     
     
-    public Feu getFeu(Route r ) {
+    public FeuSignalisation getFeu(Route r ) {
         if(routesPremierFeu.contains(r)) {
             return premierFeu ; //si la route est dans la list 
             }
