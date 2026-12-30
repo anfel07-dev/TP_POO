@@ -45,13 +45,12 @@ public abstract class Route {
             queue.add(v);
         }
     }
-<<<<<<< HEAD
+
 
     public Vehicule getFirstWaiting() { return queue.peekFirst(); }
     public Vehicule removeFirstWaiting() { return queue.pollFirst(); }
     public boolean VehiculesEnAttente() { return !queue.isEmpty(); }
 
-=======
     public Vehicule premierEnAttente ()   {
         return queue.peekFirst();
     }
@@ -61,7 +60,6 @@ public abstract class Route {
     public boolean VehiculesEnAttente ()  {
         return !queue.isEmpty();
     }
->>>>>>> dbb803d8e218273456c50be8bff0b16121306700
     
     public List<Vehicule> getVehiculesDeLaSeconde() {
         return vehiculesDeLaSeconde;

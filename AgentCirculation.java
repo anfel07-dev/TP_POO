@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 
 /**
  * Write a description of class AgentCirculation here.
@@ -31,7 +30,7 @@ public class AgentCirculation
         // put your code here
         return x + y;
     }
-=======
+
 import java.util.ArrayList;
 /**
  * Write a description of class agent_circulation here.
@@ -71,5 +70,4 @@ public class AgentCirculation extends Policier
     
     
     
->>>>>>> dbb803d8e218273456c50be8bff0b16121306700
 }
