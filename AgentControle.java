@@ -1,5 +1,5 @@
 /** @author Cami */
-public class AgentControle extends Policier implements UniteControle {
+public class AgentControle extends AgentPolice implements UniteControle {
     private Route route;
     private int position;
 

@@ -1,19 +1,19 @@
 
 /**
- * Write a description of class agent_control here.
+ * Write a description of class AgentCirculation here.
  *
  * @author (your name)
  * @version (a version number or a date)
  */
-public class agent_control
+public class AgentCirculation
 {
     // instance variables - replace the example below with your own
     private int x;
 
     /**
-     * Constructor for objects of class agent_control
+     * Constructor for objects of class AgentCirculation
      */
-    public agent_control()
+    public AgentCirculation()
     {
         // initialise instance variables
         x = 0;
