@@ -9,7 +9,7 @@ public abstract class Intersection {
 /**
  * Write a description of class Intersection here.
  *
- * @author (your Anfel)
+ * @author ( Anfel)
  * @version (a version number or a date)
  */
 import java.util.ArrayList ; 
