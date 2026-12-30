@@ -6,6 +6,7 @@
  * @version (a version number or a date)
  */
 
+
 public class FeuSignalisation {
     private CouleurFeu couleur;   // CouleurFeu : dans CouleurFeu.java
     private int secondes;         // temps passé dans la couleur actuelle
