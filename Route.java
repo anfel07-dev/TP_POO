@@ -71,10 +71,10 @@ public  abstract class Route
             }
          else {queue.add(v);}
     }
-    public Vehicule getFirstWaiting ()   {
+    public Vehicule premierEnAttente ()   {
         return queue.peekFirst();
     }
-    public Vehicule removeFirstWaiting ()  {
+    public Vehicule supprimerPremier()  {
         return queue.pollFirst();
     }
     public boolean VehiculesEnAttente ()  {
