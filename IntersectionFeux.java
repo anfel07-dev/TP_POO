@@ -44,20 +44,5 @@ public void afficherFeux() {
        
     
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }
 
