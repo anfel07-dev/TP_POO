@@ -47,9 +47,7 @@ public abstract class Route {
     }
 
 
-    public Vehicule getFirstWaiting() { return queue.peekFirst(); }
-    public Vehicule removeFirstWaiting() { return queue.pollFirst(); }
-    public boolean VehiculesEnAttente() { return !queue.isEmpty(); }
+   
 
 
     public Vehicule premierEnAttente ()   {
